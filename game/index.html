@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#e8eefc;font-family:ui-monospace,Menlo,Consolas,monospace}
+#app{width:1262px;margin:0 auto;padding:8px 10px}
+header{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#16294d,#3b1d5a,#5a2a12);border:2px solid #f2c14e;border-radius:10px;padding:5px 16px}
+h1{margin:0;font-size:28px;letter-spacing:1px;color:#ffe9a8;text-shadow:2px 2px #000}
+.sub{font-size:14px;color:#bcd3ff}.seed{font-size:16px;color:#8ef0c9;text-align:right}
+main{display:flex;gap:12px;margin-top:10px}
+#mapwrap{flex:0 0 762px;background:#101a2e;border:2px solid #46639c;border-radius:10px;padding:8px}
+#regionbar{display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:#ffe9a8;padding:1px 4px 5px;white-space:nowrap}
+#map{display:grid;grid-template-columns:repeat(34,22px);grid-auto-rows:22px;line-height:22px;font-size:20px;font-weight:700;text-align:center}
+.cell{border-radius:3px}.wall{color:#9fb6dd;background:#22345c}.tree{color:#39d98a;background:#123524}
+.rock{color:#c9d4e8;background:#2b3550}.snow{color:#fff;background:#31517d}.ice{color:#aee9ff;background:#174a66}
+.water{color:#4dc3ff;background:#0d3466}.thorn{color:#ff7ad9;background:#3d1230}.scree{color:#f2c14e;background:#4a3510}
+.dark{color:#b79cff;background:#241447}.curse{color:#ff5d73;background:#45101f}.fire{color:#ffb02e;background:#572b08}
+.path{color:#d8c9a3}.grass{color:#7ee08a}.shrine{color:#ffe9a8;background:#5a4510}.exit{color:#0b1020;background:#8ef0c9}
+.gear{color:#ffd94d;background:#4d3d05}.clue{color:#8ef0c9;background:#0d3d33}.obj{color:#fff;background:#b5179e}
+.player{color:#0b1020;background:#ffe600;outline:2px solid #fff;border-radius:50%}
+.foe{color:#fff;background:#c1121f;border-radius:50%}.foe2{color:#ffe9a8;background:#7b2cbf;border-radius:50%}
+.intent{color:#fff;background:#ff6d00;border-radius:50%}
+aside{flex:1;display:flex;flex-direction:column;gap:7px}
+.panel{background:#121e36;border:2px solid #46639c;border-radius:10px;padding:6px 12px;font-size:14.5px;line-height:1.32}
+.panel h2{margin:0 0 5px;font-size:16px;letter-spacing:2px;color:#8ef0c9}
+#quest{border-color:#f2c14e;background:#2a2110}#quest b{color:#ffe9a8;font-size:17px}
+.clueTxt{color:#8ef0c9}.need{color:#ff9e6d;font-weight:700}
+.slot{display:inline-block;border:1px solid #f2c14e;border-radius:6px;padding:2px 7px;margin:2px 2px 2px 0;background:#33270a;color:#ffe9a8}
+.empty{border-color:#46639c;background:#16294d;color:#7d92bd}
+.bar{height:14px;background:#33101a;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d73,#ffb02e)}
+.stam i{background:linear-gradient(90deg,#2ec4b6,#8ef0c9)}
+#pass{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center;font-size:12px}
+.rg{border:1px solid #46639c;border-radius:6px;padding:4px 1px;color:#7d92bd;background:#101a2e}
+.rg.vis{color:#bcd3ff;background:#1d3461}.rg.cur{color:#0b1020;background:#ffe600;font-weight:700}.rg.tgt{border-color:#ff5d73;color:#ffb3c1}
+#log{margin-top:8px;background:#0d1526;border:2px solid #46639c;border-radius:10px;padding:6px 14px;font-size:15.5px;line-height:1.4;min-height:66px}
+#log .warn{color:#ff9e6d;font-weight:700}#log .good{color:#8ef0c9}
+footer{display:flex;justify-content:space-between;font-size:13px;color:#9fb6dd;padding:7px 2px}
+#overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,8,18,.78)}
+#card{width:760px;background:#16294d;border:3px solid #f2c14e;border-radius:14px;padding:26px 34px;font-size:19px;line-height:1.55}
+#card h2{margin:0 0 8px;font-size:36px;color:#ffe9a8}
+</style></head><body>
+<div id="app">
+<header><div><h1>^ WHEN THE MOUNTAIN CALLS ^</h1><div class="sub">ASCII roguelike · 9 regions · 3 quests · 12 gear · 10 foe kinds · traps, shrines, campfires, feats</div></div>
+<div class="seed" id="seedbox"></div></header>
+<main><section id="mapwrap"><div id="regionbar"></div><div id="map"></div>
+<div style="font-size:14px;color:#bcd3ff;padding:7px 4px 1px;line-height:1.5">^ mountain · T pine · ~ flood (rope) · = ice (crampons) · % thorn (shears) · x curse (salt/bell) · : scree · v trap · &amp; campfire rest · + shrine · i true clue · * objective · &gt; climb · &lt; descend · letter on gold = gear</div></section>
+<aside id="side"></aside></main>
+<div id="log"></div>
+<footer><span>Move WASD/arrows/hjkl · F+dir shove · B brace · T throw stone · G take/read/rest · X drop · U use gear · . wait · ? help · R new seed</span>
+<span>Original ASCII art · no external assets</span></footer></div>
+<div id="overlay"><div id="card"></div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
