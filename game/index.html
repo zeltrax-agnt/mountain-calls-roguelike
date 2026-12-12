@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b0e14; color: #dbe2ef; font-family: "DejaVu Sans Mono", monospace;
+         height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { padding: 8px 14px 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  #title-line { font-size: 18px; font-weight: bold; color: #ffd75e; letter-spacing: .5px; white-space: nowrap; }
+  #strip { font-size: 16px; }
+  #strip .cell { display: inline-block; width: 30px; text-align: center; padding: 2px 0;
+                 border: 1px solid #39404f; border-radius: 4px; background: #141922; }
+  #strip .here { background: #ffd75e; color: #141922; font-weight: bold; }
+  #strip .seen { color: #9fd8ff; border-color: #4a6a86; }
+  #strip .unseen { color: #5b6474; }
+  #strip .link { color: #39404f; }
+  main { flex: 1; display: flex; gap: 12px; padding: 6px 14px; min-height: 0; }
+  #map { width: 736px; height: 506px; border: 2px solid #39404f; border-radius: 6px; flex: none; align-self: center; }
+  aside { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.4; min-width: 0; }
+  .panel { background: #141922; border: 1px solid #39404f; border-radius: 6px; padding: 7px 11px; }
+  #stats { font-size: 16px; }
+  .warn { color: #ff8a7a; font-weight: bold; }
+  .ok { color: #7de08a; }
+  .clue { color: #9fd8ff; }
+  .gear { display: inline-block; background: #1b2a3a; border: 1px solid #4a6a86; border-radius: 4px;
+          padding: 1px 6px; margin: 2px 0; color: #7df0ff; }
+  .gear i { color: #9fb4c8; font-style: normal; }
+  .choice { background: #2a1a12; border: 1px solid #a8642e; border-radius: 6px; padding: 8px 11px; }
+  .choice.calm { background: #12241a; border-color: #2e6a3e; }
+  .choice .intent { color: #ffb347; font-weight: bold; }
+  .choice .counter { color: #7de08a; }
+  #log { flex: 1; color: #b8c4d8; overflow: hidden; font-size: 13.5px; min-height: 84px; }
+  #log div:last-child { color: #ffffff; }
+  footer { padding: 5px 14px 8px; font-size: 13px; color: #8a93a6; display: flex; justify-content: space-between; }
+  #end, #help { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+                background: rgba(5,8,12,.72); z-index: 5; }
+  .endcard { background: #141922; border: 2px solid #ffd75e; border-radius: 10px; padding: 28px 36px;
+             max-width: 720px; text-align: center; font-size: 17px; line-height: 1.6; }
+  .endcard h1 { color: #ffd75e; font-size: 34px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div id="title-line">WHEN THE MOUNTAIN CALLS</div>
+  <div id="strip" title="The nine regions of the pass"></div>
+</header>
+<main>
+  <canvas id="map" width="736" height="506"></canvas>
+  <aside>
+    <div class="panel" id="stats"></div>
+    <div class="panel" id="quest"></div>
+    <div class="panel" id="pack"></div>
+    <div id="choice"></div>
+    <div class="panel" id="log"></div>
+  </aside>
+</main>
+<footer>
+  <span>move/strike arrows·WASD·hjkl · F+dir shove · B brace · T throw stone · G take/read · X drop · U use gear · . wait · ? help · R new seed</span>
+  <span>@ you · # rock · T pine · ~ ice · % poison · * scree · ! ledge · o brazier · numbered exit = destination region</span>
+</footer>
+<footer style="padding-top:0">
+  <span>Credits: original ASCII art and code, written for this bounty — no external assets, fonts, or libraries. Nine regions, one quest, one changed way home.</span>
+</footer>
+<div id="end"></div>
+<div id="help"><div class="endcard">
+  <h1>THE PASS</h1>
+  <p>Cross nine connected regions, read the true clue in 2 Pine Hollow, carry the gear that
+  counters each danger (pack holds four), finish the seed's one quest — then come home
+  through a pass that has changed: storm, avalanche, wardens. Death ends the run.</p>
+  <p>Beasts announce their next move. Answer it: brace charges, shove stonebacks onto
+  scree and ledges, break spitters' line of sight, hold chokes against wolves, throw
+  stones to distract, salt the wardens. Bump-attacking is the worst plan on the mountain.</p>
+  <p>Arrows/WASD/hjkl move &amp; strike · F+dir shove · B brace · T throw · G take/read ·
+  X drop · U use · . wait · R new seed · ? close</p>
+</div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
