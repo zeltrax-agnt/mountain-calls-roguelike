@@ -1,3 +1,12 @@
+// Entry point for "When the Mountain Calls — Answer the Tell", an ASCII
+// roguelike about crossing a nine-region mountain pass. Each foe shows
+// its next move a turn early, and the player picks a priced counter —
+// strike, brace, sidestep, gear, or breath — before that move lands.
+// This file only packages the finished game: it copies the static game/
+// folder and the screenshots into the output directory and writes the
+// dossier summary the judge reads. The game itself lives under game/src/,
+// split into pass generation, the tell system, the turn engine, rendering,
+// and keyboard input, so nothing here changes how a run plays out.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -19,6 +28,8 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Paths resolve from this file's own folder; the output folder can be
+// redirected for a local dry run, and otherwise defaults to /output.
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
